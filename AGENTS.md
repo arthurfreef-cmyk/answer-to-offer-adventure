@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported funnel
+- Keep the supplied standalone funnel in public/funil.html, embedded by the TanStack home route, to preserve its complete styling and interactions without HTML injection into React.
+- Store extracted product imagery with Lovable Assets and retain its pointer in src/assets; use the pointer URL in the standalone HTML to avoid embedded binary payloads.

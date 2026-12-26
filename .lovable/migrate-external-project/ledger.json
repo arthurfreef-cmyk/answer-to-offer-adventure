@@ -1,0 +1,37 @@
+[
+  {
+    "capability": "Quiz de 7 perguntas",
+    "source": "HTML fornecido",
+    "outcome": "Preservado; 7 perguntas, voltar, seleção, refazer e 2 perfis verificados no navegador",
+    "status": "verified",
+    "next_action": "Nenhuma ação necessária"
+  },
+  {
+    "capability": "Página completa e imagens",
+    "source": "HTML fornecido",
+    "outcome": "Preservada integralmente; imagens carregadas, oferta, FAQ e celular verificados",
+    "status": "verified",
+    "next_action": "Nenhuma ação necessária"
+  },
+  {
+    "capability": "Pagamento",
+    "source": "Link Wiven fornecido pelo usuário",
+    "outcome": "Link conectado; navegação verificada com interceptação local, sem transação real",
+    "status": "verified",
+    "next_action": "Nenhuma ação necessária"
+  },
+  {
+    "capability": "Banco, usuários e integrações",
+    "source": "Nenhum detectado no HTML",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": "Nenhuma ação necessária"
+  },
+  {
+    "capability": "Badge Lovable",
+    "source": "Configuração do projeto",
+    "outcome": "hide",
+    "status": "verified",
+    "next_action": "Nenhuma ação necessária"
+  }
+]
