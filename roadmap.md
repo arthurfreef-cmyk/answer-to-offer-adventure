@@ -1,6 +1,5 @@
 # Tarefas atuais
 
-- [x] Importar integralmente o quiz e a página enviada.
-- [x] Verificar o funil no computador e no celular.
-- [x] Ocultar badge Lovable.
-- [x] Conectar compra ao checkout Wiven informado pelo usuário.
+- [x] Criar demonstração isolada sem alterar produção.
+- [x] Identificar protótipo, incluir dois textos literais e remover aviso do rodapé.
+- [x] Verificar demonstração no computador e celular e impedir compras.
