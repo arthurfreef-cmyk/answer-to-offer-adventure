@@ -118,6 +118,27 @@ section{padding:64px 0}
 .fail p{color:var(--muted);margin:0;font-size:16px}
 .fail-note{max-width:820px;margin:22px auto 0;background:var(--amber-soft);border-radius:var(--radius);padding:20px 24px;font-size:16.5px}
 
+/* Evita que a página deslize lateralmente ao arrastar o dedo */
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+}
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+  position:relative;
+  touch-action:pan-y;
+}
+#tsl{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+
 /* Ajustes extras para telas pequenas */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 img,svg,video,iframe{max-width:100%}
