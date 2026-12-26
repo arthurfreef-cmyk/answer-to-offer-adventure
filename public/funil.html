@@ -643,33 +643,11 @@ footer .foot-brand{display:flex;align-items:center;gap:9px;color:#dbe4f7;font-we
   </div>
 </footer>
 
-<div class="sticky-cta" id="stickyCta">
-  <a class="btn" href="#oferta">Quero noites mais silenciosas — R$ 47</a>
-  <div class="mini">Pagamento único · Pix ou cartão · Garantia de 7 dias</div>
-</div>
 </div><!-- /#tsl -->
 
 
 
-<script>
-(function(){
-  var bar=document.getElementById('stickyCta');
-  var offer=document.getElementById('oferta');
-  var hero=document.getElementById('inicio');
-  var offerVisible=false;
-  function update(){
-    var past=window.scrollY>((hero?hero.offsetTop:0)+560);
-    if(bar) bar.classList.toggle('show',past&&!offerVisible);
-  }
-  if('IntersectionObserver' in window && offer){
-    new IntersectionObserver(function(entries){
-      offerVisible=entries[0].isIntersecting;update();
-    },{threshold:0.12}).observe(offer);
-  }
-  window.addEventListener('scroll',update,{passive:true});
-  update();
-})();
-</script>
+
 
 
 <script>
