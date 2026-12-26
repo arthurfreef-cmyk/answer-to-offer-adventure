@@ -116,6 +116,41 @@ section{padding:64px 0}
 .fail-note{max-width:820px;margin:22px auto 0;background:var(--amber-soft);border-radius:var(--radius);padding:20px 24px;font-size:16.5px}
 
 </style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1481584377461896');
+fbq('track','PageView');
+fbq('track','ViewContent',{
+  content_name:'Noite Silenciosa — Plano Completo',
+  content_category:'Produto digital',
+  content_type:'product',
+  value:47.00,
+  currency:'BRL'
+});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1481584377461896&ev=PageView&noscript=1"
+/></noscript>
+<!-- UTMify Pixel -->
+<script>
+window.pixelId = '6b2fb61a3881bc02d7c6742f';
+(function(){
+  var s=document.createElement('script');
+  s.src='https://cdn.utmify.com.br/scripts/pixel/pixel.js';
+  s.async=true;
+  s.defer=true;
+  document.head.appendChild(s);
+})();
+</script>
+
 </head>
 <body>
 
@@ -628,6 +663,29 @@ footer .foot-brand{display:flex;align-items:center;gap:9px;color:#dbe4f7;font-we
   }
   window.addEventListener('scroll',update,{passive:true});
   update();
+})();
+</script>
+
+
+<script>
+(function(){
+  var checkoutUrl='https://checkout.wiven.com.br/checkout/cmy4d548r1xux01oowo8tjljp';
+  var checkoutLinks=document.querySelectorAll('a[href*="checkout.wiven.com.br/checkout/"]');
+  checkoutLinks.forEach(function(link){
+    link.addEventListener('click',function(){
+      if(typeof window.fbq==='function'){
+        window.fbq('track','InitiateCheckout',{
+          content_name:'Noite Silenciosa — Plano Completo',
+          content_category:'Produto digital',
+          content_type:'product',
+          content_ids:['noite-silenciosa-plano-completo'],
+          num_items:1,
+          value:47.00,
+          currency:'BRL'
+        });
+      }
+    });
+  });
 })();
 </script>
 
