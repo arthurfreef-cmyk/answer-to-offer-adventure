@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="Conheça o Noite Silenciosa — Protocolo de 7 Minutos: exercícios guiados para língua, céu da boca e garganta que podem ajudar a reduzir o ronco. Sem aparelho, sem spray, sem remédio." />
 <link rel="icon" href="data:," />
@@ -118,6 +118,41 @@ section{padding:64px 0}
 .fail p{color:var(--muted);margin:0;font-size:16px}
 .fail-note{max-width:820px;margin:22px auto 0;background:var(--amber-soft);border-radius:var(--radius);padding:20px 24px;font-size:16.5px}
 
+/* Ajustes extras para telas pequenas */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+img,svg,video,iframe{max-width:100%}
+.wrap,.narrow{min-width:0}
+.hero-grid,.pain-grid,.diagram,.steps,.weeks,.ben-grid,.who,.contents{min-width:0}
+@media(max-width:560px){
+  body{font-size:16px;line-height:1.58}
+  .wrap,.narrow{padding-left:16px;padding-right:16px}
+  section{padding:40px 0}
+  .topstrip{padding:10px 14px;font-size:12px;line-height:1.4}
+  .topstrip span{display:block;white-space:normal;margin:0}
+  .hero{padding:30px 0 38px}
+  .hero-grid{gap:22px}
+  .brand{font-size:11px;letter-spacing:.1em;margin-bottom:16px}
+  .hero h1{font-size:clamp(29px,8vw,36px);line-height:1.13;margin-bottom:14px}
+  .hero .sub{font-size:16px;line-height:1.5;margin-bottom:20px}
+  .hero-figure img{border-radius:14px}
+  .hero-figure figcaption{font-size:12px;margin-top:10px}
+  .hero .btn,.hero-cta-row .btn,.offer-card .btn,.final-cta .btn{width:100%;min-width:0;padding:16px 18px;font-size:16px}
+  .hero-cta-row{margin-top:0}
+  .hero-points{font-size:14px;margin-top:18px}
+  .pain-card,.offer-card{padding:22px 18px}
+  .sec-head{margin-bottom:26px}
+  .sec-head h2,.final-cta h2{font-size:clamp(25px,7vw,32px)}
+  .pain-close{font-size:17px}
+  .price{font-size:48px}
+  .price small{font-size:19px;top:9px}
+  .faq summary{font-size:15px;gap:10px}
+  footer{padding-top:34px}
+}
+@media(max-width:360px){
+  .wrap,.narrow{padding-left:13px;padding-right:13px}
+  .hero h1{font-size:28px}
+  .offer-card{padding:20px 14px}
+}
 </style>
 
 <!-- Meta Pixel -->
