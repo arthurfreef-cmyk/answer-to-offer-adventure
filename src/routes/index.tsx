@@ -3,10 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Descubra o perfil do seu ronco — Noite Silenciosa" },
-      { name: "description", content: "Responda 7 perguntas, descubra o perfil do seu ronco e conheça o Noite Silenciosa — Protocolo de 7 Minutos." },
+      { title: "Noite Silenciosa — Protocolo de 7 Minutos" },
+      { name: "description", content: "Conheça o Noite Silenciosa: conteúdo educativo com exercícios guiados de 7 minutos para língua, céu da boca e garganta e uma rotina de 21 dias." },
       { property: "og:title", content: "Noite Silenciosa — Protocolo de 7 Minutos" },
-      { property: "og:description", content: "Descubra o perfil do seu ronco e conheça o Plano Completo por R$ 47,00." },
+      { property: "og:description", content: "Conheça o Noite Silenciosa: conteúdo educativo com exercícios guiados de 7 minutos para língua, céu da boca e garganta e uma rotina de 21 dias." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,7 +20,7 @@ function Index() {
       <iframe
         className="block h-full w-full border-0"
         src="/funil.html"
-        title="Noite Silenciosa — quiz e página completa"
+        title="Noite Silenciosa — Protocolo de 7 Minutos"
       />
     </main>
   );
