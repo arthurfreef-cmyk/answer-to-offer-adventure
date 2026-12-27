@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <meta name="description" content="Conheça o Noite Silenciosa — Protocolo de 7 Minutos: exercícios guiados para língua, céu da boca e garganta que podem ajudar a reduzir o ronco. Sem aparelho, sem spray, sem remédio." />
 <link rel="icon" href="data:," />
 <title>Noite Silenciosa — Protocolo de 7 Minutos</title>
@@ -18,11 +18,6 @@
   --cta:#dd5226; --cta-hover:#c7451f; --teal:#177a68; --teal-soft:#e2f2ee;
   --red-soft:#fdecea; --red:#b03a2e;
   --radius:18px; --shadow:0 18px 44px rgba(10,20,46,.13);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0a1122; --card:#121e3a; --ink:#edf1fa; --muted:#a9b4cc; --line:#26355c;
-    --amber-soft:#2c2413; --teal-soft:#10312b; --red-soft:#331b18; --red:#f0a196;
-    --shadow:0 18px 44px rgba(0,0,0,.45); }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -589,6 +584,44 @@ footer .foot-brand{display:flex;align-items:center;gap:9px;color:#dbe4f7;font-we
 @media(max-width:860px){.hero-figure{max-width:520px;margin:0 auto;width:100%}}
 @media(max-width:560px){.mockup-img--offer{margin-bottom:22px}}
 
+</style>
+<style id="contrast-fix">
+/* Mantém contraste consistente: fundos claros sempre usam texto escuro */
+:root{
+  color-scheme:light;
+  --bg:#f3f5fa;
+  --card:#ffffff;
+  --ink:#16213d;
+  --muted:#55627e;
+  --line:#dfe5f0;
+  --amber-soft:#fdf0dc;
+  --teal-soft:#e2f2ee;
+  --red-soft:#fdecea;
+  --red:#b03a2e;
+}
+body{background:var(--bg);color:var(--ink)}
+#dor,.benefits,.final-cta{color:#16213d}
+#dor .sec-head h2,#dor .sec-head p,
+.benefits .sec-head h2,.benefits .sec-head p,
+.final-cta h2,.final-cta p{color:#16213d}
+.pain-card,.who-card,.item,.fail,.faq details,.guarantee{
+  background:#fff;
+  color:#16213d;
+}
+.pain-card h3,.who-card h3,.item h3,.fail h3,.faq summary,
+.guarantee h2{color:#16213d}
+.pain-card p,.who-card li,.item p,.fail p,.faq details p,
+.guarantee p{color:#55627e}
+.benefits .ben{color:#16213d}
+.benefits .ben span{color:#55627e}
+.final-cta{background:linear-gradient(135deg,#f5f7fc 0%,#e9edf7 100%)}
+.contents-nudge{color:#16213d}
+.contents-nudge span{color:#55627e}
+.offer-card{background:#fff;color:#16213d}
+.offer-card h3,.offer-card .price{color:#16213d}
+.offer-card .offer-sub,.offer-card .price-from,.offer-card .price-note,
+.offer-card .installment-note{color:#55627e}
+.faq details[open]{background:#fff}
 </style>
 <style id="conversion-polish">
 
