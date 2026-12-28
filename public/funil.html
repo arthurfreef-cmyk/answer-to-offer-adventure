@@ -181,24 +181,41 @@ img,svg,video,iframe{max-width:100%}
 }
 </style>
 
-<!-- Meta Pixel -->
+<!-- Meta Pixel: eventos com identificação única e parâmetros completos -->
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1481584377461896');
-fbq('track','PageView');
-fbq('track','ViewContent',{
-  content_name:'Noite Silenciosa — Plano Completo',
-  content_category:'Produto digital',
-  content_type:'product',
-  value:47.00,
-  currency:'BRL'
-});
+(function(){
+  'use strict';
+  var PIXEL_ID='1481584377461896';
+  if(window.fbq && window.fbq.callMethod) return;
+  !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;
+    n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+    t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+  }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  window.nsTracking=window.nsTracking||{};
+  window.nsTracking.eventId=function(){
+    try{
+      if(window.crypto&&typeof window.crypto.randomUUID==='function') return window.crypto.randomUUID();
+    }catch(_){}
+    return 'ns-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+  };
+
+  fbq('init',PIXEL_ID);
+  fbq('track','PageView',{}, {eventID:window.nsTracking.eventId()});
+  fbq('track','ViewContent',{
+    content_name:'Noite Silenciosa — Plano Completo',
+    content_category:'Produto digital',
+    content_type:'product',
+    content_ids:['noite-silenciosa-plano-completo'],
+    contents:[{id:'noite-silenciosa-plano-completo',quantity:1}],
+    value:47.00,
+    currency:'BRL'
+  },{eventID:window.nsTracking.eventId()});
+})();
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1481584377461896&ev=PageView&noscript=1"
@@ -1020,39 +1037,61 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
 <script>
 (function(){
   'use strict';
-  var STORAGE_KEY='ns_attribution_v1';
-  var PARAMS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid'];
+  var STORAGE_KEY='ns_attribution_v2';
+  var PARAMS=[
+    'utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id',
+    'campaign_id','adset_id','ad_id','placement','site_source_name',
+    'fbclid','gclid','gbraid','wbraid','ttclid','msclkid'
+  ];
   var checkoutLinks=document.querySelectorAll('a[href*="checkout.wiven.com.br/checkout/"]');
 
+  function collectParams(url,saved){
+    try{
+      var params=new URL(url,window.location.href).searchParams;
+      PARAMS.forEach(function(key){
+        var value=params.get(key);
+        if(value) saved[key]=value;
+      });
+    }catch(_){}
+  }
+
   function readAttribution(){
-    var current=new URLSearchParams(window.location.search);
     var saved={};
-    try { saved=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'{}')||{}; } catch(_){}
-    PARAMS.forEach(function(key){
-      var value=current.get(key);
-      if(value) saved[key]=value;
-    });
-    try { sessionStorage.setItem(STORAGE_KEY,JSON.stringify(saved)); } catch(_){}
+    try{saved=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'{}')||{};}catch(_){}
+    collectParams(window.location.href,saved);
+    // Recover campaign parameters when the funnel is rendered inside a same-origin frame.
+    try{
+      if(window.parent&&window.parent!==window) collectParams(window.parent.location.href,saved);
+    }catch(_){}
+    try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify(saved));}catch(_){}
     return saved;
   }
 
-  function appendAttribution(link, attribution){
-    try {
+  function appendAttribution(link,attribution){
+    try{
       var target=new URL(link.href);
       PARAMS.forEach(function(key){
-        if(attribution[key] && !target.searchParams.has(key)){
-          target.searchParams.set(key,attribution[key]);
-        }
+        if(attribution[key]&&!target.searchParams.has(key)) target.searchParams.set(key,attribution[key]);
       });
       link.href=target.toString();
-    } catch(_){}
+    }catch(_){}
   }
 
-  function eventId(){
-    try {
-      if(window.crypto && typeof window.crypto.randomUUID==='function') return window.crypto.randomUUID();
-    } catch(_){}
-    return 'ns-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+  function fireInitiateCheckout(){
+    if(typeof window.fbq!=='function') return;
+    var id=window.nsTracking&&typeof window.nsTracking.eventId==='function'
+      ?window.nsTracking.eventId()
+      :'ns-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+    window.fbq('track','InitiateCheckout',{
+      content_name:'Noite Silenciosa — Plano Completo',
+      content_category:'Produto digital',
+      content_type:'product',
+      content_ids:['noite-silenciosa-plano-completo'],
+      contents:[{id:'noite-silenciosa-plano-completo',quantity:1}],
+      num_items:1,
+      value:47.00,
+      currency:'BRL'
+    },{eventID:id});
   }
 
   var attribution=readAttribution();
@@ -1060,19 +1099,8 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
     appendAttribution(link,attribution);
     link.addEventListener('click',function(){
       appendAttribution(link,attribution);
-      var id=eventId();
-      if(typeof window.fbq==='function'){
-        window.fbq('track','InitiateCheckout',{
-          content_name:'Noite Silenciosa — Plano Completo',
-          content_category:'Produto digital',
-          content_type:'product',
-          content_ids:['noite-silenciosa-plano-completo'],
-          num_items:1,
-          value:47.00,
-          currency:'BRL'
-        },{eventID:id});
-      }
-    });
+      fireInitiateCheckout();
+    },true);
   });
 })();
 </script>
