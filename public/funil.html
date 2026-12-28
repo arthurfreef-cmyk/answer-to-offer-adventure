@@ -974,10 +974,48 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
 
 <script>
 (function(){
-  var checkoutUrl='https://checkout.wiven.com.br/checkout/cmy4d548r1xux01oowo8tjljp';
+  'use strict';
+  var STORAGE_KEY='ns_attribution_v1';
+  var PARAMS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','fbclid','gclid'];
   var checkoutLinks=document.querySelectorAll('a[href*="checkout.wiven.com.br/checkout/"]');
+
+  function readAttribution(){
+    var current=new URLSearchParams(window.location.search);
+    var saved={};
+    try { saved=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'{}')||{}; } catch(_){}
+    PARAMS.forEach(function(key){
+      var value=current.get(key);
+      if(value) saved[key]=value;
+    });
+    try { sessionStorage.setItem(STORAGE_KEY,JSON.stringify(saved)); } catch(_){}
+    return saved;
+  }
+
+  function appendAttribution(link, attribution){
+    try {
+      var target=new URL(link.href);
+      PARAMS.forEach(function(key){
+        if(attribution[key] && !target.searchParams.has(key)){
+          target.searchParams.set(key,attribution[key]);
+        }
+      });
+      link.href=target.toString();
+    } catch(_){}
+  }
+
+  function eventId(){
+    try {
+      if(window.crypto && typeof window.crypto.randomUUID==='function') return window.crypto.randomUUID();
+    } catch(_){}
+    return 'ns-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+  }
+
+  var attribution=readAttribution();
   checkoutLinks.forEach(function(link){
+    appendAttribution(link,attribution);
     link.addEventListener('click',function(){
+      appendAttribution(link,attribution);
+      var id=eventId();
       if(typeof window.fbq==='function'){
         window.fbq('track','InitiateCheckout',{
           content_name:'Noite Silenciosa — Plano Completo',
@@ -987,7 +1025,7 @@ footer{border-top:1px solid rgba(255,255,255,.08)}
           num_items:1,
           value:47.00,
           currency:'BRL'
-        });
+        },{eventID:id});
       }
     });
   });
